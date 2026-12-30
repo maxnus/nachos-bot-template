@@ -58,7 +58,7 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "sc2nachos", specifier = "==0.12.0" }]
+requires-dist = [{ name = "sc2nachos", specifier = "==0.13.0" }]
 
 [package.metadata.requires-dev]
 dev = [
@@ -247,7 +247,7 @@ wheels = [
 
 [[package]]
 name = "sc2nachos"
-version = "0.12.0"
+version = "0.13.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "loguru" },
@@ -258,9 +258,9 @@ dependencies = [
     { name = "semita" },
     { name = "websocket-client" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/fb/6c/dce9ba97fe56397aac913f021f6b41678aa34a81a78bf465b28f23d8ec09/sc2nachos-0.12.0.tar.gz", hash = "sha256:3ec0eaac2350bb6defbbacad8ddfa6a60e95944c4ab6180f44545c2acbec5e77", size = 2739531, upload-time = "2026-12-30T10:46:34.12Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/af/4e/e7a84ce7788f8a5377829414a519515a95b896370a943046aaab50c579a3/sc2nachos-0.13.0.tar.gz", hash = "sha256:899b2ffddcf384d21b97d6b236c40da6c3a8a8d25a76fb9a26fd6f02159ff396", size = 2769392, upload-time = "2026-12-30T15:05:21.762Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/3f/bb/f9313c5d6226f5f9fb2519fc339518e98a49c427316e2ecdd5594ab91ad6/sc2nachos-0.12.0-py3-none-any.whl", hash = "sha256:efd1484925e22de60c73c2842aac6f8e4a443a2a7f171c28b469b2244bcb16ed", size = 621713, upload-time = "2026-12-30T10:46:32.405Z" },
+    { url = "https://files.pythonhosted.org/packages/0b/3b/868b190d666c227214e4086c49dd38b459ffca2c973d2701663b4feee84a/sc2nachos-0.13.0-py3-none-any.whl", hash = "sha256:34f10ee886807a2e12d0542316fb5e9d4bb2db25aab420fb86bad3c3a7431f92", size = 647204, upload-time = "2026-12-30T15:05:20.329Z" },
 ]
 
 [[package]]

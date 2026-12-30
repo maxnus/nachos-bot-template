@@ -6,7 +6,7 @@ readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     # Pinned, so that a new NachOS comes in on purpose: its release notes say what a bot has to change.
-    "sc2nachos==0.12.0",
+    "sc2nachos==0.13.0",
 ]
 
 # A dependency group, not an extra, so that the ladder zip leaves it out.
