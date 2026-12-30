@@ -77,7 +77,8 @@ The run's summary lists each package the bot locks at another version than the l
 The `ladder check` workflow looks at the bot's games on AI Arena each night, once `AIARENA_BOT_ID` and
 `AIARENA_API_TOKEN` are set as above, and opens an issue for each distinct failure it finds in them:
 
-- `ladder-crash`: a game the bot lost by a crash or a timeout, or that an exception ended;
+- `ladder-crash`: a game the bot lost by a crash, a timeout or a race mismatch, or with an exception that ended it. A
+  race mismatch is a bot created on aiarena.net as another race than the one `run.py` plays;
 - `ladder-error`: an error it logged, such as a handler's exception, after which it played on.
 
 Each issue counts the games and the versions that hit it. A run comments on an open issue when it finds new games of
@@ -92,5 +93,5 @@ is told from another.
 
 Dependabot opens a pull request a week for each new version of NachOS and the bot's other packages, and of the
 workflows. Before merging one that bumps `sc2nachos`, read its release notes, which say what a bot has to change.
-Dependabot bumps the NachOS workflows, `@v0.13.0` in `release.yml` and `ladder-check.yml`, in a pull request of their
+Dependabot bumps NachOS's workflows, the `@v...` in `release.yml` and `ladder-check.yml`, in a pull request of their
 own: where the notes say to bump them with NachOS, as 0.13.0's did, bump them in the same pull request.

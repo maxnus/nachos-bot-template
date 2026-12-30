@@ -1,6 +1,6 @@
 # Reports what went wrong in the bot's games on AI Arena as issues of this repository, one for each distinct failure:
-# `ladder-crash` for a game it lost by a crash, a timeout or an exception that ended it, and `ladder-error` for an
-# error it logged and played on after. It checks nothing until AIARENA_BOT_ID is set, which the release workflow
+# `ladder-crash` for a game it lost by a crash, a timeout or a race mismatch, or with an exception that ended it, and
+# `ladder-error` for an error it logged and played on after. It checks nothing until AIARENA_BOT_ID is set, which the release workflow
 # needs too. Run by hand: gh workflow run ladder-check.yml
 name: ladder check
 
