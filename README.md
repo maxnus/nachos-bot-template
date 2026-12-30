@@ -6,7 +6,8 @@ template sets up the rest:
 
 - tests that need no game client, run with lint and type checks on every push and pull request;
 - games against the built-in computer on GitHub's runners, for every pull request;
-- a zip for the [AI Arena](https://aiarena.net) ladder, built on every GitHub release and deployed there.
+- a zip for the [AI Arena](https://aiarena.net) ladder, built on every GitHub release and deployed there;
+- an issue for each way the bot fails on the ladder, found in its games there each night.
 
 ## Make it your bot
 
@@ -71,7 +72,26 @@ From then on, each release deploys its zip to the ladder. A pre-release is built
 The run's summary lists each package the bot locks at another version than the ladder's: the
 `constraint-dependencies` in `pyproject.toml` hold them at the ladder's.
 
+## Crashes on the ladder
+
+The `ladder check` workflow looks at the bot's games on AI Arena each night, once `AIARENA_BOT_ID` and
+`AIARENA_API_TOKEN` are set as above, and opens an issue for each distinct failure it finds in them:
+
+- `ladder-crash`: a game the bot lost by a crash, a timeout or a race mismatch, or with an exception that ended it. A
+  race mismatch is a bot created on aiarena.net as another race than the one `run.py` plays;
+- `ladder-error`: an error it logged, such as a handler's exception, after which it played on.
+
+Each issue counts the games and the versions that hit it. A run comments on an open issue when it finds new games of
+it, and reopens one closed as completed when a newer version hits it; close one as not planned to stop hearing of it.
+`gh workflow run ladder-check.yml` runs it now. It reads the log in loguru's default format, as NachOS writes it: if
+you give the bot a format of its own, keep loguru's time and level columns first. GitHub turns off a public
+repository's scheduled workflows after 60 days without activity: turn it on again in the Actions tab. NachOS's
+[guide](https://github.com/maxnus/NachOS/blob/main/docs/github-actions.md#checking-the-ladder-games) says how a failure
+is told from another.
+
 ## Keeping up with NachOS
 
 Dependabot opens a pull request a week for each new version of NachOS and the bot's other packages, and of the
 workflows. Before merging one that bumps `sc2nachos`, read its release notes, which say what a bot has to change.
+Dependabot bumps NachOS's workflows, the `@v...` in `release.yml` and `ladder-check.yml`, in a pull request of their
+own: where the notes say to bump them with NachOS, as 0.13.0's did, bump them in the same pull request.

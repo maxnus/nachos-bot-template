@@ -1,0 +1,21 @@
+# Reports what went wrong in the bot's games on AI Arena as issues of this repository, one for each distinct failure:
+# `ladder-crash` for a game it lost by a crash, a timeout or a race mismatch, or with an exception that ended it, and
+# `ladder-error` for an error it logged and played on after. It checks nothing until AIARENA_BOT_ID is set, which the
+# release workflow needs too. Run by hand: gh workflow run ladder-check.yml
+name: ladder check
+
+on:
+  schedule:
+    - cron: "17 5 * * *" # each night, looking back 26 hours
+  workflow_dispatch:
+
+jobs:
+  ladder:
+    permissions:
+      contents: read
+      issues: write # to open, update and reopen the issues
+    uses: maxnus/NachOS/.github/workflows/ladder-check.yml@v0.13.0
+    with:
+      aiarena-bot-id: ${{ vars.AIARENA_BOT_ID }}
+    secrets:
+      aiarena-token: ${{ secrets.AIARENA_API_TOKEN }}
