@@ -1,0 +1,12 @@
+# A pull request a week for each new version: of NachOS and the bot's other packages in uv.lock, and of the actions
+# and NachOS workflows the bot's workflows use.
+version: 2
+updates:
+  - package-ecosystem: uv
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

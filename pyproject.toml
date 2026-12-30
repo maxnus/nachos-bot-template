@@ -1,0 +1,62 @@
+[project]
+name = "my-bot"
+dynamic = ["version"]
+description = "MyBot, a StarCraft II bot built on NachOS"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    # Pinned, so that a new NachOS comes in on purpose: its release notes say what a bot has to change.
+    "sc2nachos==0.12.0",
+]
+
+# A dependency group, not an extra, so that the ladder zip leaves it out.
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.8",
+    "pyright>=1.1.390",
+]
+
+[tool.uv]
+# The versions AI Arena's image carries, which the ladder imports in place of any the zip would hold, so that the tests
+# run what the ladder runs. The zip's build warns of a package the lock holds at another version than the image, as
+# the bot's NachOS read it: change it here to the image's version, and run `uv lock`.
+constraint-dependencies = [
+    "loguru==0.7.3",
+    "numpy==2.4.4",
+    "packaging==26.0",
+    "protobuf==7.34.1",
+    "pys2clientprotocol==1.0.2",
+    "scipy==1.17.1",
+]
+
+[build-system]
+requires = ["hatchling", "hatch-vcs"]
+build-backend = "hatchling.build"
+
+# The version is the git tag: a release is made by tagging, `v0.1.0` building 0.1.0, never by editing a file. The
+# fallback is for a copy of the source without git.
+[tool.hatch.version]
+source = "vcs"
+fallback-version = "0.0.0"
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]
+
+[tool.pyright]
+include = ["src", "tests", "run.py"]
+pythonVersion = "3.12"
+# protobuf ships type stubs without inline source.
+reportMissingModuleSource = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# So that a test imports the game script, `run.py`, as the ladder does.
+pythonpath = ["."]
+filterwarnings = [
+    "ignore::DeprecationWarning:google.protobuf.*",
+    "ignore::DeprecationWarning:s2clientprotocol.*",
+]

@@ -1,0 +1,19 @@
+# Plays the bot against the built-in computer, a game per opponent race, on GitHub's runners, as
+# .github/sc2-games.yml says. The run's summary shows how each game went, with its replay.
+name: sc2
+
+on:
+  workflow_dispatch:
+  pull_request:
+
+jobs:
+  match:
+    permissions:
+      contents: read
+      actions: read # for the replay links in the report
+    # Follows NachOS's main. To stay on a version you have checked, pin a commit, and pass it as `nachos-ref` too.
+    uses: maxnus/NachOS/.github/workflows/match.yml@main
+    with:
+      games: 1 # per opponent race
+      opponent-race: all
+      opponent-difficulty: EASY

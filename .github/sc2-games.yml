@@ -1,0 +1,7 @@
+# How NachOS's match workflow plays the bot, for .github/workflows/sc2.yml.
+run: run.py
+# The maps of AI Arena's ladder, from a copy of NachOS beside the bot's own checkout.
+maps: ../NachOS/sc2maps/AIE
+checkouts:
+  - repository: maxnus/NachOS
+    path: NachOS

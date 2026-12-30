@@ -1,0 +1,27 @@
+# Builds the bot's zip for AI Arena on each GitHub release, attaches it to the release, and deploys it once
+# AIARENA_BOT_ID is set. A pre-release is built and held. Run by hand with a tag, it deploys that release's zip:
+#
+#   gh workflow run release.yml -f tag=v0.1.0
+name: release
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: The release to deploy, such as v0.1.0
+        required: true
+
+jobs:
+  ladder:
+    permissions:
+      contents: write # to attach the zip to the release
+    uses: maxnus/NachOS/.github/workflows/ladder-release.yml@v0.12.0
+    with:
+      tag: ${{ inputs.tag }} # empty on a release, which builds and deploys itself
+      bot-name: MyBot
+      aiarena-bot-id: ${{ vars.AIARENA_BOT_ID }}
+      description: ladder/description.md
+    secrets:
+      aiarena-token: ${{ secrets.AIARENA_API_TOKEN }}
